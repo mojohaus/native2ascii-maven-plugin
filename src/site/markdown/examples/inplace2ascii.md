@@ -1,8 +1,4 @@
-title: Converting Resources Inplace
-author: David Matejcek
-date: 2017-12-23
-
-# Converting UTF-8 properties to standard inplace
+# Converting Resources Inplace
 
 This goal targets the scenario known from 1-beta version - conversion of
 UTF-8 file content to Unicode-escaped content on the same file.
