@@ -1,8 +1,4 @@
-title: Converting Resources
-author: David Matejcek
-date: 2017-12-23
-
-# Converting UTF-8 properties to standard
+# Converting Resources
 
 This goal targets the basic scenario - conversion of UTF-8 files to Unicode-escaped files
 without any change of the originals.
