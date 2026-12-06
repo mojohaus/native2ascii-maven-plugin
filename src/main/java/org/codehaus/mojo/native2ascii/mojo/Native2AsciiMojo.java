@@ -21,7 +21,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Iterator;
 
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
@@ -81,7 +81,7 @@ public class Native2AsciiMojo extends AbstractNative2AsciiMojo {
     }
 
     private File getTargetFile(final File sourceFile) throws IOException {
-        return new File(StringUtils.replace(
+        return new File(Strings.CS.replace(
                 sourceFile.getCanonicalPath(),
                 getSourceDirectory().getCanonicalPath(),
                 getTargetDirectory().getCanonicalPath()));
