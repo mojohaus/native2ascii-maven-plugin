@@ -23,7 +23,6 @@ import java.nio.charset.Charset;
 import java.util.Arrays;
 import java.util.Iterator;
 
-import org.apache.commons.lang3.StringUtils;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
@@ -106,8 +105,8 @@ public abstract class AbstractNative2AsciiMojo extends AbstractMojo {
                 getLog().debug("Includes: " + Arrays.asList(this.includes));
                 getLog().debug("Excludes: " + Arrays.asList(this.excludes));
             }
-            final String incl = StringUtils.join(this.includes, ",");
-            final String excl = StringUtils.join(this.excludes, ",");
+            final String incl = String.join(",", this.includes);
+            final String excl = String.join(",", this.excludes);
             return FileUtils.getFiles(getSourceDirectory(), incl, excl).iterator();
         } catch (final IOException e) {
             throw new MojoExecutionException("Unable to get list of files");
