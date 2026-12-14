@@ -72,7 +72,7 @@
   </scm>
   <issueManagement>
     <system>GitHub</system>
-    <url>https://github.com/mojohaus/native2ascii/issues</url>
+    <url>https://github.com/mojohaus/native2ascii-maven-plugin/issues</url>
   </issueManagement>
   <ciManagement>
     <system>GitHub</system>
