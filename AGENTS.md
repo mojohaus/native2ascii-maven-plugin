@@ -1,8 +1,5 @@
 # Agent guide for native2ascii-maven-plugin
 
-This file is for automated agents and human contributors working on this repository. It records
-what the code and the POMs do not make obvious.
-
 ## Layout
 
 This is a single-module Maven plugin. The goals are `resources` (`Native2AsciiMojo`),
@@ -25,10 +22,11 @@ the resource phases and all extending `AbstractNative2AsciiMojo`. The conversion
   literal Maven 3.9.0 as its `<prerequisites>`; `minimalMavenBuildVersion` holds the build to the same floor, overriding
   the value mojo-parent 97 derives from `mavenVersion`. Raising `mavenVersion` must not raise the
   prerequisite.
-- Fields of the mojo classes are plugin parameters; renaming one changes the plugin's
-  configuration API.
+- Preserve mojo parameter names. They are configuration API.
 
 ## Unit tests
+
+For conversion fixes, name the input encoding and check the output bytes with a non-ASCII fixture.
 
 - JUnit 5 only, under `src/test/java`. `Native2AsciiMojoTest` creates the mojo with `new` and sets
   its fields directly; the input files are in `src/test/resources`.
@@ -77,18 +75,16 @@ the resource phases and all extending `AbstractNative2AsciiMojo`. The conversion
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the
-same pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - A new goal, parameter or default: the mojo Javadoc, which becomes the goal page, and the goal
   list in `src/site/markdown/index.md`.
 - New or changed usage: the example page for the goal in `src/site/markdown/examples`. Those
   snippets leave the plugin version out, so no example goes stale.
-- A page added, removed or renamed: the menu in `src/site/site.xml`. Never rename a published
-  page; its URL is linked from elsewhere.
+- Update the menu in `src/site/site.xml` when pages change. Preserve published URLs.
 - The Maven or Java requirement, a goal or the usage summary: `README.md`, which users reach
   first because the site is not published.
-- A new convention, build gate or test fixture: this file.
+- Record new conventions, gates and fixtures here.
 
 Check the result with `mvn site` and open `target/site/index.html`.
 
