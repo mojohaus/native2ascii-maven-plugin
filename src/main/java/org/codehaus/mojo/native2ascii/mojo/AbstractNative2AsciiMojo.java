@@ -109,7 +109,7 @@ public abstract class AbstractNative2AsciiMojo extends AbstractMojo {
             final String excl = String.join(",", this.excludes);
             return FileUtils.getFiles(getSourceDirectory(), incl, excl).iterator();
         } catch (final IOException e) {
-            throw new MojoExecutionException("Unable to get list of files");
+            throw new MojoExecutionException("Unable to get list of files", e);
         }
     }
 }
